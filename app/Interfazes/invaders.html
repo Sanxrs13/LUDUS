@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludus · Space Invaders</title>
+  <link rel="stylesheet" href="../Estilo/base.css">
+  <link rel="stylesheet" href="../Estilo/juego.css">
+  <script src="../Scripts/config.js"></script>
+  <script src="../Scripts/api.js"></script>
+  <script src="../Scripts/sesion.js"></script>
+</head>
+<body>
+
+  <header class="barra">
+    <a class="barra__logo" href="inicio.html" aria-label="Ludus, ir al inicio">
+      <img src="../imagenes/logo3.png" alt="Ludus">
+    </a>
+
+    <nav class="menu" aria-label="Principal">
+      <a href="inicio.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v9h5v-6h4v6h5v-9h3z"/></svg><span>Inicio</span>
+      </a>
+      <a href="rankings.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v2H8v-2h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3zM6 7v1a2 2 0 0 0 1.2 1.8A5 5 0 0 1 7 8V7zm12 0h-1v1a5 5 0 0 1-.2 1.8A2 2 0 0 0 18 8z"/></svg><span>Rankings</span>
+      </a>
+      <a href="logros.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg><span>Logros</span>
+      </a>
+    </nav>
+
+    <div class="cuenta">
+      <div class="monedas" title="Monedas: ganas más con cada logro">
+        <img src="../imagenes/moneda.png" alt="Monedas">
+        <span id="monedas">0</span>
+      </div>
+      <div class="usuario">
+        <span class="usuario__foto" aria-hidden="true">U</span>
+        <span class="usuario__nombre" id="nombre-usuario">User</span>
+      </div>
+      <a class="salir" href="Inicio_Secion.html" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h8a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-8v-2h8V5h-8zM8 8l-4 4 4 4v-3h8v-2H8z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="contenido contenido--ancho">
+    <section class="panel" aria-labelledby="t-juego">
+      <h2 class="titulo-centrado" id="t-juego">Space Invaders</h2>
+
+      <div class="juego-area">
+        <div class="juego-lienzo">
+          <canvas id="lienzo" width="480" height="560" aria-label="Tablero de Space Invaders"></canvas>
+          <div class="capa" id="capa" hidden>
+            <div>
+              <h3 id="capa-titulo"></h3>
+              <p id="capa-texto"></p>
+              <button type="button" class="btn" id="capa-boton"></button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="juego-panel">
+          <dl class="marcador">
+            <dt>Puntos</dt><dd id="puntos">0</dd>
+            <dt>Mejor</dt><dd id="mejor">0</dd>
+            <dt id="e1-t" hidden></dt><dd id="e1" hidden></dd>
+            <dt id="e2-t" hidden></dt><dd id="e2" hidden></dd>
+          </dl>
+          <div class="juego-botones">
+            <button type="button" class="btn" id="btn-pausa">Pausar</button>
+            <button type="button" class="btn btn--suave" id="btn-reiniciar">Reiniciar</button>
+          </div>
+          <h3>Controles</h3>
+          <p class="controles"><kbd>←</kbd> <kbd>→</kbd>: mover<br><kbd>Espacio</kbd>: disparar<br><kbd>P</kbd>: pausa</p>
+          <div id="extra"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script src="../Scripts/juego-base.js"></script>
+  <script src="../Scripts/invaders.js"></script>
+</body>
+</html>
+

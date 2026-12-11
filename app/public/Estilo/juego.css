@@ -1,0 +1,52 @@
+/* ===== LUDUS · páginas de los juegos (usa base.css) ===== */
+
+.juego-area { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
+
+.juego-lienzo {
+  position: relative;
+  max-width: 100%;
+  background: var(--noche);
+  border: 4px solid var(--piedra, #e6d8bf);
+  box-shadow: 0 0 0 3px var(--noche), 0 6px 0 3px rgba(0, 0, 0, .35);
+  line-height: 0;
+}
+.juego-lienzo canvas { display: block; max-width: 100%; height: auto; image-rendering: pixelated; touch-action: none; }
+
+/* cartel de "pausa", "fin del juego", etc. */
+.capa {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  line-height: 1.4;
+  background: rgba(15, 12, 32, .88);
+}
+.capa[hidden] { display: none; }
+.capa h3 { margin: 0 0 8px; font-size: 1.8rem; color: var(--dorado-claro); }
+.capa p { margin: 0 0 16px; font-size: 1.05rem; }
+
+.juego-panel { width: 250px; padding: 18px; background: var(--noche-2); border: 2px solid var(--morado); border-radius: 12px; }
+.juego-panel h3 { margin: 18px 0 8px; font-size: 1.05rem; color: var(--dorado-claro); }
+
+.marcador { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 0; }
+.marcador dt { color: #9d8fd0; }
+.marcador dd { margin: 0; text-align: right; font-size: 1.25rem; font-weight: 600; color: var(--dorado-claro); }
+.marcador [hidden] { display: none; }
+
+.juego-botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.juego-botones .btn { flex: 1; padding: 8px 10px; }
+
+.controles { margin: 0; font-size: .95rem; line-height: 1.6; color: #cfc2ff; }
+.controles kbd { padding: 0 6px; font: inherit; color: var(--noche); background: var(--piedra, #e6d8bf); border-radius: 4px; }
+
+/* botones en pantalla para celular */
+.pad { display: none; }
+@media (pointer: coarse) {
+  .pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; width: min(420px, 100%); margin: 18px auto 0; }
+  .pad button { padding: 16px 0; font: inherit; font-size: 1.4rem; color: var(--dorado-claro); background: var(--noche-2); border: 2px solid var(--dorado); border-radius: 12px; touch-action: none; user-select: none; }
+  .pad button:active { background: var(--burdeos); }
+}
+
+@media (max-width: 700px) { .juego-panel { width: 100%; } }

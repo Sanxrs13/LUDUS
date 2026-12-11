@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ludus · Inicia sesión</title>
+  <link rel="stylesheet" href="../Estilo/estilos.css">
+</head>
+<body>
+  <img class="logo" src="../imagenes/logo2.png" alt="Ludus">
+
+  <main class="tarjeta">
+    <h1 class="titulo">Inicia sesión</h1>
+
+    <form class="formulario" action="#" method="post" novalidate>
+      <p class="campo">
+        <input type="text" name="usuario" placeholder="Usuario o correo"
+               aria-label="Usuario o correo" autocomplete="username" required>
+      </p>
+      <p class="campo">
+        <input type="password" name="clave" placeholder="Contraseña"
+               aria-label="Contraseña" autocomplete="current-password" required>
+      </p>
+
+      <p class="mensaje" role="alert"></p>
+      <button class="boton" type="submit">Iniciar sesión</button>
+
+      <hr class="separador">
+      <a class="boton" href="registro.html">Crea cuenta</a>
+    </form>
+  </main>
+  <script src="../Scripts/config.js"></script>
+  <script src="../Scripts/api.js"></script>
+  <script src="../Scripts/login.js"></script>
+</body>
+</html>
+
