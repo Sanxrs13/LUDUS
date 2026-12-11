@@ -1,0 +1,51 @@
+/* ===== LUDUS · página de Rankings (usa base.css) ===== */
+
+/* ---------- Ranking ---------- */
+.tabla { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+.tabla th {
+  padding: 0 16px 4px;
+  font-size: .95rem;
+  font-weight: 400;
+  text-align: left;
+  color: #9d8fd0;
+}
+.tabla th:last-child, .tabla td:last-child { text-align: right; }
+
+.tabla td {
+  padding: 12px 16px;
+  font-size: 1.1rem;
+  background: var(--noche-2);
+  border-top: 2px solid var(--morado);
+  border-bottom: 2px solid var(--morado);
+}
+.tabla td:first-child { width: 72px; border-left: 2px solid var(--morado); border-radius: 10px 0 0 10px; }
+.tabla td:last-child { border-right: 2px solid var(--morado); border-radius: 0 10px 10px 0; color: var(--dorado-claro); font-weight: 600; }
+.tabla .juego-col { color: #cfc2ff; font-size: .95rem; }
+
+.tabla tr.tu td { background: #3a2208; border-color: var(--dorado); }
+
+.puesto {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-weight: 600;
+  color: var(--noche);
+  border-radius: 50%;
+}
+.puesto--1 { background: var(--dorado); }
+.puesto--2 { background: #b9a9f0; }
+.puesto--3 { background: #e07a2f; }
+.puesto--n { color: var(--crema); }
+
+.vacio {
+  margin: 24px 0 8px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #9d8fd0;
+}
+
+@media (max-width: 600px) {
+  .tabla td, .tabla th { padding-left: 10px; padding-right: 10px; }
+  .tabla .juego-col { display: none; }
+}
